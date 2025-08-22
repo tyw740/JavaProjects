@@ -1,0 +1,27 @@
+package com.itheima.control;
+
+public class ContinueDemo {
+    /*
+        continue : 跳过本次循环，继续下一次的循环
+        【注意事项】：continue只能在循环中使用
+
+        -----------------------------------------
+
+        break、continue的共同注意事项：
+            下面不允许写代码，因为执行不到，属于无效的代码
+
+     */
+    public static void main(String[] args) {
+        print();
+    }
+
+    public static void print(){
+        for(int i = 1; i <= 99; i++){
+            if(i == 3 || i ==7 || i == 21){
+                continue;
+            }
+            System.out.println("第" + i + "名顾客凭48小时核酸证明进入电影院...");
+        }
+
+    }
+}

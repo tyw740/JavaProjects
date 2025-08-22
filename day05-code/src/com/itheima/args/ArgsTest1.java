@@ -1,0 +1,15 @@
+package com.itheima.args;
+
+public class ArgsTest1 {
+    public static void main(String[] args) {
+        int number = 100;
+        System.out.println("调用change方法之前：" + number);   //  100
+        change(number);
+        System.out.println("调用change方法之后：" + number);   //  100
+    }
+
+    public static void change(int number){
+
+        number = 200;
+    }
+}

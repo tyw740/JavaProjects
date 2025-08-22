@@ -1,0 +1,75 @@
+super 注意点：
+    1. super调用父类的构造方法，必须在构造方法的第一个
+    2. super必须只能出现在子类的方法或者构造方法中
+    3. super和this不能同时调用构造方法（因为他们都必须在构造器中的第一行，互相冲突）
+
+Vs this:
+    1. 代表的对象不同：
+        this： 本身调用者这个对象
+        super：代表父类对象的应用
+    2. 前提不同：
+        this： 没有继承也可以使用
+        super：只能在继承条件下才能使用
+    3. 构造方法：
+        this();  本类的构造
+        super(); 父类的构造
+
+重写（override）:需要有继承关系，子类重写父类的方法 (与属性无关)
+
+    注意点：
+        1. 方法名必须相同
+        2. 参数列表必须相同
+        3. 修饰符：范围可以扩大但不能缩小  public>protected>defult>private
+        4. 抛出的异常：范围可以被缩小，但不能扩大
+    重写，子类的方法和父类必须要一致，方法体不同
+    不能被重写的：（修饰符）
+        1. static 方法，属于类，它不属于实例
+        2. final 修饰常量
+        3. private 私有方法
+
+多态：
+    注意事项：
+        1. 多态是方法的多态，属性没有多态
+        2. 存在条件： 要有继承关系； 方法需要重写； 父类的引用指向子类对象
+
+抽象类：
+    // 抽象类 只是对子类的约束
+    // 抽象类是有构造器的   但是抽象类不能被实例化  即不可以 new Person()
+    // 构造器主要是对子类进行初始化
+    public abstract class Person {
+
+        // 抽象方法 强制子类必须对其进行重写
+        // 只有方法名 没有具体的方法实现 没有方法体
+        public abstract void run();
+
+        // 抽象类中可以有非抽象的方法   但是抽象方法必须在抽象类下
+        public void sleep(){
+            System.out.println("zzz");
+        }
+
+接口：
+    // 定义接口的关键字 interface
+    // 接口不能被实例化， 没有构造器
+    // 接口都需要有实现类   在实现类中重写接口中的约束方法
+    public interface UserService {
+        // 定义常量 （默认 public static final
+        // 接口中所有的定义其实都是抽象的 （默认是public abstract
+        // 接口中只有约束
+        void add(String name);
+        void delete(String name);
+        void update(String name);
+        void query(String name);
+    }
+    // 类可以实现接口 通过implements关键字     接口（可以实现伪多继承
+    // 抽象类是 extends 继承                抽象类（单继承
+    // 实现了接口的类 就必须重写接口中的方法
+    public class UserServiceImpl implements UserService,TimeService{}
+
+异常：
+    实际应用中的经验：
+        1. 处理运行时异常，采用逻辑去合理规避，并同时辅助try-catch来处理
+        2. 在多重catch块后面，可以加一个catch(Exception)来处理可能会被遗漏的异常
+        3. 对于不确定的代码，也可以加上try-catch，处理潜在的异常
+        4. 尽量去处理异常，切忌只是简单的调用printStachTrace()去打印输出
+        5. 具体如何处理异常，要根据不同的业务需求和异常类型去决定
+        6. 尽量添加finally语句去释放占用的资源
